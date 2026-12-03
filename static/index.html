@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FITZONE – Premium Gym & Performance Club</title>
+  <meta name="description" content="FITZONE is a luxury strength, conditioning, CrossFit, and personal training club built for serious transformation." />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">FZ</span>
+        <span>FIT<span class="accent">ZONE</span></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#pricing">Plans</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="mode-badge" title="Database & Runtime Mode">
+          <span class="mode-dot"></span>
+          <span id="mode-badge-text">Interactive Demo</span>
+        </span>
+        <a href="/admin" class="btn btn-ghost btn-sm">Admin</a>
+        <button id="nav-auth-btn" class="btn btn-primary btn-sm" type="button">Member Sign In</button>
+        <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#about">About FITZONE</a>
+    <a href="#programs">Workout Programs</a>
+    <a href="#trainers">Certified Trainers</a>
+    <a href="#schedule">Class Schedule</a>
+    <a href="#pricing">Membership Plans</a>
+    <a href="#tools">BMI &amp; Calorie Tools</a>
+    <a href="#transformations">Transformations</a>
+    <a href="#blog">Fitness Blog</a>
+    <a href="#contact">Contact &amp; Location</a>
+    <a href="/admin" style="color:var(--accent-lime);">Admin Dashboard →</a>
+    <button id="mobile-auth-btn" class="btn btn-primary btn-lg" type="button" style="margin-top:8px;">Member Sign In / Join</button>
+  </div>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="/static/images/hero-gym.jpg" alt="Athlete preparing for a heavy deadlift inside FITZONE" />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow orange">24/7 Luxury Strength &amp; Conditioning Club</span>
+          <h1 class="hero-title">
+            FORGE YOUR <span class="text-gradient">STRONGEST</span> SELF.
+          </h1>
+          <p class="hero-desc">
+            Calibrated competition iron, science-backed coaching, high-voltage group classes, and recovery suites engineered for measurable fat loss, raw strength, and athletic longevity.
+          </p>
+          <div class="hero-ctas">
+            <a href="#pricing" class="btn btn-primary btn-lg">Join Now</a>
+            <a href="#programs" class="btn btn-outline btn-lg">Explore Programs</a>
+          </div>
+          <div class="hero-stats" id="hero-stats">
+            <!-- Populated dynamically via /api/overview -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Our Gym -->
+    <section class="section section-alt reveal" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="/static/images/about-gym.jpg" alt="FITZONE luxury gym floor with racks and turf track" />
+          <div class="about-floating-tag">
+            <div>
+              <strong style="display:block;font-size:1rem;">22,000 Sq. Ft. Performance Arena</strong>
+              <span style="font-size:0.84rem;color:var(--text-secondary);">Calibrated Eleiko platforms · 40m sled turf · Infrared sauna</span>
+            </div>
+            <span class="status-badge status-active">Open 24/7</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">About FITZONE</span>
+          <h2 class="section-title">Built Like a Pro Athletic Facility. Welcoming to Every Level.</h2>
+          <p class="section-subtitle">
+            We eliminated overcrowded machines and cookie-cutter routines. At FITZONE, every member gets competition-grade equipment, capped class sizes, and coaches who track your real metrics week after week.
+          </p>
+
+          <div class="pillar-grid">
+            <div class="pillar-card">
+              <h4><span style="color:var(--accent-orange);">●</span> Competition Iron</h4>
+              <p>12 Olympic power racks, calibrated bumper plates, and dumbbells up to 65 kg with zero wait times.</p>
+            </div>
+            <div class="pillar-card">
+              <h4><span style="color:var(--accent-lime);">●</span> Capped Group Classes</h4>
+              <p>Strict 12–24 athlete class limits so every coach corrects posture, pacing, and breathing.</p>
+            </div>
+            <div class="pillar-card">
+              <h4><span style="color:var(--accent-orange);">●</span> Recovery Lounge</h4>
+              <p>Finish heavy blocks in our cedar infrared sauna, 6°C cold plunge, and percussion therapy zone.</p>
+            </div>
+            <div class="pillar-card">
+              <h4><span style="color:var(--accent-lime);">●</span> Measurable Results</h4>
+              <p>Monthly InBody 3D composition scans and tailored macro adjustments built into your plan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Popular Workout Programs (All 8 Programs) -->
+    <section class="section reveal" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow orange">8 Specialized Disciplines</span>
+          <h2 class="section-title">Workout Programs Engineered for Every Goal</h2>
+          <p class="section-subtitle">
+            From raw powerlifting and CrossFit metcons to serene mobility yoga and targeted fat-loss coaching—explore our full training catalog.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="program-filters"></div>
+        <div class="grid-4" id="programs-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Trainers -->
+    <section class="section section-alt reveal" id="trainers">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Elite Coaching Staff</span>
+          <h2 class="section-title">Meet Your Certified Performance Coaches</h2>
+          <p class="section-subtitle">
+            Every FITZONE trainer holds nationally accredited certifications and specializes in real-world biomechanics, strength, and sustainable habit transformation.
+          </p>
+        </div>
+        <div class="grid-3" id="trainers-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Weekly Class Schedule & Booking -->
+    <section class="section reveal" id="schedule">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow orange">Live Seat Availability</span>
+          <h2 class="section-title">Interactive Weekly Class Schedule</h2>
+          <p class="section-subtitle">
+            Filter by day, check real-time remaining seats, and reserve your spot instantly. Sold-out classes lock automatically to protect coaching quality.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="schedule-days"></div>
+        <div class="schedule-grid" id="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Membership Plans -->
+    <section class="section section-alt reveal" id="pricing">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Transparent Memberships</span>
+          <h2 class="section-title">Choose the Plan That Matches Your Ambition</h2>
+          <p class="section-subtitle">
+            Zero hidden initiation fees. Select a tier to launch instant online onboarding and start booking classes right away.
+          </p>
+        </div>
+        <div class="grid-3" id="plans-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Interactive BMI & Calorie Calculators -->
+    <section class="section reveal" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow orange">Performance Telemetry Tools</span>
+          <h2 class="section-title">Interactive BMI &amp; Calorie / Macro Calculators</h2>
+          <p class="section-subtitle">
+            Dial in your body mass index, daily energy expenditure (TDEE), and precision protein/carb/fat targets before your first session.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- BMI Calculator -->
+          <div class="calc-card">
+            <h3 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:6px;">BMI &amp; Program Matcher</h3>
+            <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:18px;">Switch between Metric and Imperial units for instant body composition guidance.</p>
+            <form id="bmi-form">
+              <div class="form-group">
+                <label for="bmi-unit">Measurement Unit</label>
+                <select id="bmi-unit" class="form-control">
+                  <option value="metric">Metric (cm / kg)</option>
+                  <option value="imperial">Imperial (inches / lbs)</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bmi-height" id="bmi-height-label">Height (cm)</label>
+                  <input id="bmi-height" type="number" step="0.1" class="form-control" value="178" required />
+                </div>
+                <div class="form-group">
+                  <label for="bmi-weight" id="bmi-weight-label">Weight (kg)</label>
+                  <input id="bmi-weight" type="number" step="0.1" class="form-control" value="78" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Calculate BMI</button>
+            </form>
+            <div id="bmi-result" class="calc-result-box"></div>
+          </div>
+
+          <!-- Calorie & Macro Calculator -->
+          <div class="calc-card">
+            <h3 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:6px;">Daily Calorie &amp; Macro Calculator</h3>
+            <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:18px;">Powered by the Mifflin-St Jeor equation for accurate fat loss or muscle gain targets.</p>
+            <form id="calorie-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cal-gender">Biological Sex</label>
+                  <select id="cal-gender" class="form-control">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cal-age">Age</label>
+                  <input id="cal-age" type="number" class="form-control" value="28" min="14" max="100" required />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cal-height">Height (cm)</label>
+                  <input id="cal-height" type="number" class="form-control" value="178" min="100" max="250" required />
+                </div>
+                <div class="form-group">
+                  <label for="cal-weight">Weight (kg)</label>
+                  <input id="cal-weight" type="number" class="form-control" value="78" min="30" max="300" required />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cal-activity">Training Frequency</label>
+                  <select id="cal-activity" class="form-control">
+                    <option value="1.2">Sedentary (Desk + Minimal)</option>
+                    <option value="1.375">Light (1–2 workouts/wk)</option>
+                    <option value="1.55" selected>Moderate (3–4 workouts/wk)</option>
+                    <option value="1.725">High (5–6 workouts/wk)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cal-goal">Primary Goal</label>
+                  <select id="cal-goal" class="form-control">
+                    <option value="cut">Fat Loss (-450 kcal)</option>
+                    <option value="maintain">Maintain &amp; Perform</option>
+                    <option value="bulk">Lean Muscle (+300 kcal)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-lime" style="width:100%;">Calculate Daily Macros</button>
+            </form>
+            <div id="calorie-result" class="calc-result-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Before/After Transformation Gallery -->
+    <section class="section section-alt reveal" id="transformations">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Verified Member Results</span>
+          <h2 class="section-title">Real Transformations. Zero Shortcuts.</h2>
+          <p class="section-subtitle">
+            Structured training blocks, coach accountability, and sustainable nutrition turn 12–20 weeks into life-changing results.
+          </p>
+        </div>
+        <div class="grid-3" id="transformations-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. Workout Tips & Fitness Blog -->
+    <section class="section reveal" id="blog">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow orange">FITZONE Journal</span>
+          <h2 class="section-title">Workout Tips &amp; Evidence-Based Guides</h2>
+          <p class="section-subtitle">
+            Actionable protocols written directly by our CSCS coaches, sports nutritionists, and mobility specialists.
+          </p>
+        </div>
+        <div class="grid-3" id="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- 10. Member Testimonials -->
+    <section class="section section-alt reveal" id="testimonials">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Community Proof</span>
+          <h2 class="section-title">What FITZONE Members Say</h2>
+        </div>
+        <div class="grid-3" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ Section -->
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow orange">Got Questions?</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 12. Contact & Google Maps Location Section -->
+    <section class="section section-alt reveal" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Visit Or Message Us</span>
+          <h2 class="section-title">Book Your Free Club Tour &amp; Trial Pass</h2>
+          <p class="section-subtitle">
+            Drop us an enquiry for personal training, corporate team passes, or a guided tour of our downtown performance floor.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="calc-card">
+            <h3 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:16px;">Send a Direct Enquiry</h3>
+            <div id="contact-status"></div>
+            <form id="contact-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contact-name">Your Name</label>
+                  <input id="contact-name" type="text" class="form-control" placeholder="Full name" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label for="contact-phone">Phone / WhatsApp</label>
+                  <input id="contact-phone" type="tel" class="form-control" placeholder="+1 (555) 201-9900" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input id="contact-email" type="email" class="form-control" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-interest">I'm Interested In</label>
+                  <select id="contact-interest" class="form-control">
+                    <option>Membership &amp; Free Trial</option>
+                    <option>Personal Training</option>
+                    <option>CrossFit &amp; Group Classes</option>
+                    <option>Weight Loss Transformation</option>
+                    <option>Corporate Membership</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">How Can We Help?</label>
+                <textarea id="contact-message" rows="4" class="form-control" placeholder="Tell us your goals, preferred workout times, or questions..." required minlength="10"></textarea>
+              </div>
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-lg" style="width:100%;">Send Enquiry</button>
+            </form>
+          </div>
+
+          <div class="map-card">
+            <div class="map-visual">
+              <div class="map-pin">
+                <div style="font-size:0.74rem;color:var(--accent-lime);font-weight:800;letter-spacing:0.08em;">FITZONE FLAGSHIP CLUB</div>
+                <strong style="display:block;font-size:1.05rem;margin:2px 0;">740 West Apex Boulevard</strong>
+                <span style="font-size:0.82rem;color:var(--text-secondary);">Downtown Athletics District · Free Valet Parking</span>
+                <div style="margin-top:10px;">
+                  <a href="https://maps.google.com/?q=740+West+Apex+Boulevard" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open in Google Maps ↗</a>
+                </div>
+              </div>
+            </div>
+            <div style="padding:26px;display:grid;gap:14px;">
+              <div>
+                <small style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Club Hours</small>
+                <p style="font-weight:600;">24/7 Member Keycard Access · Coached Desk 5:30 AM – 10:30 PM</p>
+              </div>
+              <div>
+                <small style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Direct Concierge</small>
+                <p style="font-weight:600;">+1 (555) 201-9900 · concierge@fitzone.club</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;">
+                <a href="https://wa.me/15552019900?text=Hi%20FITZONE!%20I%27d%20like%20to%20book%20a%20club%20tour%20and%20trial%20pass." target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-sm">Chat on WhatsApp</a>
+                <a href="#pricing" class="btn btn-outline btn-sm">Compare Plans</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer + Newsletter -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:14px;">
+            <span class="brand-mark">FZ</span>
+            <span>FIT<span class="accent">ZONE</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:300px;">
+            Precision strength training, high-intensity conditioning, and luxury recovery under one roof.
+          </p>
+        </div>
+
+        <div>
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#programs">Weight &amp; Strength Training</a></li>
+            <li><a href="#programs">CrossFit &amp; Cardio</a></li>
+            <li><a href="#programs">Yoga &amp; Meditation</a></li>
+            <li><a href="#programs">1-on-1 Personal Training</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Club &amp; Tools</h4>
+          <ul>
+            <li><a href="#schedule">Weekly Class Schedule</a></li>
+            <li><a href="#pricing">Membership Plans</a></li>
+            <li><a href="#tools">BMI &amp; Calorie Calculators</a></li>
+            <li><a href="/admin">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Weekly Performance Digest</h4>
+          <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:12px;">
+            Get training templates, macro recipes, and new class drops every Monday.
+          </p>
+          <form id="newsletter-form" style="display:flex;gap:8px;">
+            <input id="newsletter-email" type="email" class="form-control" placeholder="Enter your email" required />
+            <button id="newsletter-btn" type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+          </form>
+          <div id="newsletter-msg" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FITZONE Performance Clubs. All rights reserved.</span>
+        <span>Built for commercial fitness excellence · Demo credentials available in Member Sign In</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    href="https://wa.me/15552019900?text=Hi%20FITZONE!%20I%27m%20interested%20in%20joining%20the%20gym."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-fab"
+    aria-label="Contact FITZONE on WhatsApp"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+    </svg>
+    <span>WhatsApp Concierge</span>
+  </a>
+
+  <!-- Shared Modal Shell -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="app-modal-panel">
+      <button class="modal-close" id="app-modal-close" type="button" aria-label="Close">×</button>
+      <div id="app-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
