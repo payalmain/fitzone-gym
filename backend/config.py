@@ -14,7 +14,11 @@ class Settings:
     database_url: str = os.getenv("DATABASE_URL", "").strip()
     secret_key: str = os.getenv("FITZONE_SECRET_KEY", "fitzone-demo-secret-key-change-in-production")
     token_ttl_hours: int = int(os.getenv("FITZONE_TOKEN_TTL_HOURS", "72"))
-    sqlite_path: Path = BASE_DIR / "fitzone_demo.db"
+    sqlite_path: Path = (
+        Path("/tmp/fitzone_demo.db")
+        if os.getenv("VERCEL")
+        else BASE_DIR / "fitzone_demo.db"
+    )
 
     @property
     def is_postgres_configured(self) -> bool:
