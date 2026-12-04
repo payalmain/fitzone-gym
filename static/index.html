@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>FITZONE – Premium Gym & Performance Club</title>
   <meta name="description" content="FITZONE is a luxury strength, conditioning, CrossFit, and personal training club built for serious transformation." />
   <link rel="stylesheet" href="/static/css/styles.css" />
@@ -33,9 +36,9 @@
           <span class="mode-dot"></span>
           <span id="mode-badge-text">Interactive Demo</span>
         </span>
-        <a href="/admin" class="btn btn-ghost btn-sm">Admin</a>
+        <a href="/admin" class="btn btn-ghost btn-sm nav-admin-link">Admin</a>
         <button id="nav-auth-btn" class="btn btn-primary btn-sm" type="button">Member Sign In</button>
-        <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Toggle Menu">
+        <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
@@ -455,7 +458,7 @@
           <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:12px;">
             Get training templates, macro recipes, and new class drops every Monday.
           </p>
-          <form id="newsletter-form" style="display:flex;gap:8px;">
+          <form id="newsletter-form" class="newsletter-form">
             <input id="newsletter-email" type="email" class="form-control" placeholder="Enter your email" required />
             <button id="newsletter-btn" type="submit" class="btn btn-primary btn-sm">Subscribe</button>
           </form>

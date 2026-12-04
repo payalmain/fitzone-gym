@@ -50,9 +50,19 @@ function bindMobileDrawer() {
   const toggle = document.getElementById("mobile-toggle");
   const drawer = document.getElementById("mobile-drawer");
   if (!toggle || !drawer) return;
-  toggle.addEventListener("click", () => drawer.classList.toggle("open"));
+
+  const setOpen = (open) => {
+    drawer.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  toggle.addEventListener("click", () => setOpen(!drawer.classList.contains("open")));
   drawer.querySelectorAll("a, button").forEach((el) => {
-    el.addEventListener("click", () => drawer.classList.remove("open"));
+    el.addEventListener("click", () => setOpen(false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("open")) setOpen(false);
   });
 }
 
@@ -358,7 +368,7 @@ function renderScheduleSection() {
           <div class="progress-track">
             <div class="progress-fill ${c.is_full ? "full" : ""}" style="width:${pct}%;"></div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <span style="font-size:0.8rem;color:var(--text-muted);">${esc(c.booked_count)} enrolled</span>
             ${actionHtml}
           </div>
@@ -521,7 +531,7 @@ function renderTestimonials(items) {
           <div class="stars">${"★".repeat(t.rating)}</div>
           <p style="margin-top:12px;color:#dbe2ef;font-size:0.96rem;">"${esc(t.quote)}"</p>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-subtle);">
+        <div class="testimonial-footer">
           <div>
             <strong style="display:block;font-size:0.95rem;">${esc(t.name)}</strong>
             <small style="color:var(--text-muted);">${esc(t.role)}</small>

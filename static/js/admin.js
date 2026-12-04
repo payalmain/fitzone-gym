@@ -86,7 +86,7 @@ function renderAdminLogin(errorMsg = "") {
           <button type="submit" id="adm-login-btn" class="btn btn-primary btn-lg" style="width:100%;">Sign In to Admin Portal</button>
         </form>
 
-        <div style="margin-top:16px;padding:14px;border-radius:var(--radius-md);background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div class="demo-creds-row">
           <div>
             <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">DEMO ADMIN CREDENTIALS</div>
             <div style="font-size:0.82rem;color:var(--text-secondary);">admin@fitzone.club / Admin@123</div>
@@ -191,7 +191,7 @@ function renderAdminShell() {
             )}</h1>
             <p style="color:var(--text-secondary);font-size:0.88rem;">Real-time club operations, member retention, and schedule telemetry.</p>
           </div>
-          <div style="display:flex;gap:10px;align-items:center;">
+          <div class="admin-topbar-actions">
             <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">↻ Refresh Data</button>
             <a href="/" class="btn btn-primary btn-sm">View Live Site ↗</a>
           </div>
@@ -205,12 +205,14 @@ function renderAdminShell() {
   document.getElementById("admin-mobile-toggle")?.addEventListener("click", () => {
     adminState.sidebarOpen = !adminState.sidebarOpen;
     document.getElementById("admin-sidebar")?.classList.toggle("open", adminState.sidebarOpen);
+    document.body.style.overflow = adminState.sidebarOpen ? "hidden" : "";
   });
 
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => {
       adminState.section = btn.dataset.nav;
       adminState.sidebarOpen = false;
+      document.body.style.overflow = "";
       renderAdminShell();
     });
   });

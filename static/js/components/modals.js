@@ -9,14 +9,14 @@ export function openProgramModal(program, onJumpSchedule) {
   openModal(
     `
     <div style="display:grid;gap:20px;">
-      <div style="border-radius:var(--radius-md);overflow:hidden;max-height:280px;">
-        <img src="${esc(program.image_url)}" alt="${esc(program.title)}" style="width:100%;height:260px;object-fit:cover;" />
+      <div class="modal-hero-media">
+        <img src="${esc(program.image_url)}" alt="${esc(program.title)}" />
       </div>
       <div>
         <span class="eyebrow orange">${esc(program.category)}</span>
-        <h2 class="section-title" style="font-size:2rem;margin-bottom:8px;">${esc(program.title)}</h2>
+        <h2 class="section-title modal-heading">${esc(program.title)}</h2>
         <p style="color:var(--text-secondary);margin-bottom:16px;">${esc(program.description)}</p>
-        <div class="plan-specs" style="grid-template-columns:repeat(3,minmax(0,1fr));display:grid;">
+        <div class="plan-specs specs-grid-3">
           <div><small style="color:var(--text-muted);display:block;">Duration</small><strong>${esc(program.duration)}</strong></div>
           <div><small style="color:var(--text-muted);display:block;">Level</small><strong>${esc(program.difficulty)}</strong></div>
           <div><small style="color:var(--text-muted);display:block;">Avg Burn</small><strong style="color:var(--accent-lime);">${esc(program.calories_burn)}</strong></div>
@@ -48,7 +48,7 @@ export function openTrainerModal(trainer, allClasses, onBookClass) {
     ? trainerClasses
         .map(
           (c) => `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg-obsidian);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);">
+          <div class="trainer-class-row">
             <div>
               <strong style="display:block;font-size:0.9rem;">${esc(c.title)}</strong>
               <span style="font-size:0.78rem;color:var(--text-secondary);">${esc(c.day_of_week)} · ${esc(c.start_time)} · ${esc(c.seats_available)} seats left</span>
@@ -64,17 +64,17 @@ export function openTrainerModal(trainer, allClasses, onBookClass) {
   openModal(
     `
     <div style="display:grid;gap:20px;">
-      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
-        <img src="${esc(trainer.image_url)}" alt="${esc(trainer.name)}" style="width:132px;height:132px;border-radius:var(--radius-lg);object-fit:cover;border:2px solid var(--accent-orange);" />
-        <div style="flex:1;min-width:220px;">
+      <div class="trainer-modal-header">
+        <img src="${esc(trainer.image_url)}" alt="${esc(trainer.name)}" class="trainer-modal-avatar" />
+        <div style="flex:1;min-width:0;">
           <span class="eyebrow orange">${esc(trainer.role)}</span>
-          <h2 style="font-family:var(--font-display);font-size:1.85rem;line-height:1.1;margin-bottom:6px;">${esc(trainer.name)}</h2>
+          <h2 class="modal-heading">${esc(trainer.name)}</h2>
           <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:10px;">${esc(trainer.specialization)}</p>
           <div class="cert-list" style="margin-bottom:0;">${certs}</div>
         </div>
       </div>
 
-      <div class="plan-specs" style="grid-template-columns:repeat(3,minmax(0,1fr));display:grid;margin:0;">
+      <div class="plan-specs specs-grid-3" style="margin:0;">
         <div><small style="color:var(--text-muted);display:block;">Experience</small><strong>${esc(trainer.experience_years)} Years</strong></div>
         <div><small style="color:var(--text-muted);display:block;">Client Rating</small><strong style="color:#fbbf24;">★ ${esc(trainer.rating)} / 5.0</strong></div>
         <div><small style="color:var(--text-muted);display:block;">Transformations</small><strong style="color:var(--accent-lime);">${esc(trainer.clients_transformed)}+ Clients</strong></div>
@@ -103,10 +103,12 @@ export function openBlogModal(post) {
   openModal(
     `
     <div style="display:grid;gap:18px;">
-      <img src="${esc(post.image_url)}" alt="${esc(post.title)}" style="width:100%;height:240px;object-fit:cover;border-radius:var(--radius-md);" />
+      <div class="modal-hero-media">
+        <img src="${esc(post.image_url)}" alt="${esc(post.title)}" />
+      </div>
       <div>
         <span class="eyebrow">${esc(post.category)} · ${esc(post.read_time)}</span>
-        <h2 style="font-family:var(--font-display);font-size:1.75rem;line-height:1.18;margin-bottom:8px;">${esc(post.title)}</h2>
+        <h2 class="modal-heading" style="margin-bottom:8px;">${esc(post.title)}</h2>
         <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:16px;">By ${esc(post.author)} · ${esc(post.published_at)}</p>
         <p style="color:#d7deeb;font-size:0.98rem;line-height:1.75;">${esc(post.content)}</p>
       </div>
@@ -494,7 +496,7 @@ export async function openMemberPortalModal(initialUser, onUserUpdated, onLogout
                 <label>Fitness Goal</label>
                 <input id="prof-goal" class="form-control" value="${esc(user.goal || "")}" />
               </div>
-              <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+              <div class="form-grid form-grid-3">
                 <div class="form-group">
                   <label>Age</label>
                   <input id="prof-age" type="number" class="form-control" value="${esc(user.age ?? "")}" min="14" max="100" />
